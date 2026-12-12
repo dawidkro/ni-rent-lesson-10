@@ -28,9 +28,13 @@ class Manager:
         self.parameters = parameters
 
         self.apartments = {}
+        """Apartments loaded from apartments.json, keyed by apartment key (e.g. ``"apart-polanka"``)."""
         self.tenants = {}
+        """Tenants loaded from tenants.json, keyed by tenant id (e.g. ``"tenant-1"``)."""
         self.transfers = []
+        """Tenant payments loaded from transfers.json."""
         self.bills = []
+        """Apartment bills loaded from bills.json."""
         self.tenants_blacklist = []
         self.apartment_events = []
 
@@ -193,7 +197,17 @@ class Manager:
         return total_deposits - total_due
 
     def get_annual_balance(self, year: int) -> float:
-        """Calculate the annual balance for a given year based on transfers and bills."""
+        """Calculate the annual balance for a given year based on transfers and bills.
+
+        Args:
+        ----
+            year (int): The year for which to calculate the balance.
+
+        Returns:
+        -------
+            float: The annual balance.
+
+        """
         total_income = sum(
             transfer.amount_pln
             for transfer in self.transfers
@@ -205,7 +219,23 @@ class Manager:
         return total_income - total_due
 
     def has_any_bills(self, apartment_key: str, year: int, month: int) -> bool:
-        """Check if there are any bills for a given apartment key, year, and month."""
+        """Check if there are any bills for a given apartment, year and month.
+
+        Args:
+        ----
+            apartment_key (str): Key of the apartment, e.g. "apart-polanka".
+            year (int): Settlement year.
+            month (int): Settlement month (1-12).
+
+        Returns:
+        -------
+            bool: True if at least one bill exists for that period.
+
+        Raises:
+        ------
+            ValueError: If month is outside 1-12 or the apartment key does not exist.
+
+        """
         if month < 1 or month > 12:
             raise ValueError("Month must be between 1 and 12")
         if apartment_key not in self.apartments:

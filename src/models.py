@@ -21,7 +21,9 @@ class Parameters(BaseModel):
     apartment_events_json_path: str = "data/apartment_events.json"
 
     max_transfer_pln: float = 4500.0
+    """Maximum allowed amount of a single transfer in PLN."""
     max_refund_pln: float = 2500.0
+    """Maximum allowed refund (negative transfer) in PLN."""
 
 
 class Room(BaseModel):
