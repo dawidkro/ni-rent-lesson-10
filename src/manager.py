@@ -77,7 +77,23 @@ class Manager:
         return True
 
     def get_apartment(self, apartment_key: str) -> Apartment | None:
-        """Get an apartment by its key."""
+        """Get an apartment by its key.
+
+        Args:
+        ----
+            apartment_key (str): Key of the apartment, e.g. "apart-polanka".
+
+        Returns:
+        -------
+            Apartment | None: The apartment, or None if the key does not exist.
+
+        Example:
+        -------
+            >>> manager = Manager(Parameters())
+            >>> manager.get_apartment("apart-polanka").name
+            'Polanka'
+
+        """
         return self.apartments.get(apartment_key, None)
 
     def get_apartment_costs(
@@ -207,6 +223,12 @@ class Manager:
         -------
             float: The annual balance.
 
+        Example:
+        -------
+            >>> manager = Manager(Parameters())
+            >>> manager.get_annual_balance(year=2025)
+            6490.0
+
         """
         total_income = sum(
             transfer.amount_pln
@@ -259,7 +281,23 @@ class Manager:
         return True
 
     def check_tenant_blacklist(self, tenant_name: str) -> bool:
-        """Check if a tenant is in the blacklist."""
+        """Check if a tenant is in the blacklist.
+
+        Args:
+        ----
+            tenant_name (str): Full name of the tenant, e.g. "Jan Nowak".
+
+        Returns:
+        -------
+            bool: True if the tenant is on the blacklist.
+
+        Example:
+        -------
+            >>> manager = Manager(Parameters())
+            >>> manager.check_tenant_blacklist("Jan Nowak")
+            True
+
+        """
         return any(
             entry for entry in self.tenants_blacklist if entry.tenant == tenant_name
         )
